@@ -1,0 +1,8 @@
+# Runtime dependencies only (no PyTorch; slim footprint for <= 512 MB RAM)
+fastapi==0.115.12
+uvicorn[standard]==0.34.2
+onnxruntime==1.21.1
+numpy>=1.26.4,<2.3.0
+Pillow==11.2.1
+python-multipart==0.0.20
+pydantic==2.11.4
