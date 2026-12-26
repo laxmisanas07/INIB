@@ -4,7 +4,7 @@ A production-ready image classification web application built for **Task 1 (Imag
 
 It pairs a compact PyTorch residual CNN (`CompactCIFARResNet`, **2.80M parameters**, **91.25% test accuracy**) exported as a single self-contained ONNX file with a slim **FastAPI + ONNX Runtime** backend (no PyTorch in production, runs within 512 MB RAM) and a responsive **React + Vite + Tailwind CSS + Recharts** frontend featuring **Grad-CAM** visual explanations.
 
-- **Live Demo**: _Pending Render deployment_
+- **Live Demo**: _Pending Vercel deployment_
 - **GitHub Repository**: https://github.com/laxmisanas07/INIB
 
 > **Scope note:** This model is trained exclusively on **CIFAR-10** and only knows 10 classes: `airplane`, `automobile`, `bird`, `cat`, `deer`, `dog`, `frog`, `horse`, `ship`, and `truck`. Any uploaded image outside these classes will be mapped to the closest of the 10 classes.
@@ -14,7 +14,7 @@ It pairs a compact PyTorch residual CNN (`CompactCIFARResNet`, **2.80M parameter
 ## Features
 
 - **Classify Tab**:
-  - Drag-and-drop or file picker upload (JPEG, PNG, WebP, BMP, GIF; max **5 MB**; validated by MIME type, size, and Pillow image decode).
+  - Drag-and-drop or file picker upload (JPEG, PNG, WebP, BMP, GIF; max **4 MB**; validated by MIME type, size, and Pillow image decode).
   - 10 one-click official CIFAR-10 test samples (one per class).
   - **Top-5 confidence bar chart** (Recharts) and latency/input-size summary.
   - Interactive **Grad-CAM toggle** (`Original` / `Overlay` / `Heatmap` views).
@@ -125,6 +125,10 @@ INIB/
 │       └── test_api.py             # pytest suite (9 tests)
 ├── frontend/                       # React + Vite + Tailwind + Recharts SPA
 ├── docs/screenshots/               # Local verification screenshots
+├── api/
+│   └── index.py                    # Vercel Python serverless entrypoint
+├── vercel.json                     # Vercel config (Vite build + FastAPI /api/*)
+├── .vercelignore                   # Excludes training data/venv from Vercel bundle
 ├── Dockerfile                      # Multi-stage build (runs on ${PORT:-7860})
 ├── requirements.txt                # Slim runtime deps (no PyTorch)
 └── requirements-train.txt          # Training/export deps
@@ -140,7 +144,7 @@ INIB/
 | `GET` | `/api/metrics` | Returns `ml/artifacts/metrics.json` |
 | `GET` | `/api/samples` | Lists the 10 CIFAR-10 test sample images |
 | `GET` | `/api/samples/{class_name}` | Returns the PNG sample image for a class |
-| `POST` | `/api/classify` | Accepts multipart `file` (max 5 MB), returns Top-5 predictions + base64 Grad-CAM images |
+| `POST` | `/api/classify` | Accepts multipart `file` (max 4 MB), returns Top-5 predictions + base64 Grad-CAM images |
 
 ---
 

@@ -19,7 +19,7 @@ ROOT_DIR = Path(__file__).resolve().parents[2]
 ARTIFACTS_DIR = Path(os.getenv("ARTIFACTS_DIR", str(ROOT_DIR / "ml" / "artifacts")))
 FRONTEND_DIST = Path(os.getenv("FRONTEND_DIST", str(ROOT_DIR / "frontend" / "dist")))
 
-MAX_UPLOAD_BYTES = 5 * 1024 * 1024  # 5 MB
+MAX_UPLOAD_BYTES = 4 * 1024 * 1024  # 4 MB (fits Vercel 4.5 MB request body limit)
 ALLOWED_CONTENT_TYPES = {
     "image/jpeg",
     "image/jpg",
@@ -34,6 +34,7 @@ app = FastAPI(
     title="CIFAR-10 Image Classifier API",
     description="Compact residual CNN served with ONNX Runtime + GAP Grad-CAM.",
     version="1.0.0",
+    redirect_slashes=False,
 )
 
 app.add_middleware(
@@ -117,7 +118,7 @@ async def classify_image(file: UploadFile = File(...)) -> ClassifyResponse:
     if len(payload) > MAX_UPLOAD_BYTES:
         raise HTTPException(
             status_code=413,
-            detail="File exceeds the 5 MB upload limit.",
+            detail="File exceeds the 4 MB upload limit.",
         )
 
     try:

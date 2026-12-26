@@ -1,0 +1,14 @@
+.venv
+venv
+env
+ml/data
+ml/checkpoints
+ml/train_cifar10.py
+requirements-train.txt
+backend/tests
+docs
+frontend/node_modules
+**/__pycache__
+**/*.pyc
+.pytest_cache
+.git

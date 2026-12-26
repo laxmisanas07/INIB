@@ -34,7 +34,7 @@ interface ClassifyTabProps {
 
 type ViewMode = 'overlay' | 'original' | 'heatmap';
 
-const MAX_BYTES = 5 * 1024 * 1024;
+const MAX_BYTES = 4 * 1024 * 1024;
 const ALLOWED_TYPES = ['image/jpeg', 'image/png', 'image/webp', 'image/bmp', 'image/gif'];
 
 export function ClassifyTab({ samples, isDark }: ClassifyTabProps) {
@@ -59,7 +59,7 @@ export function ClassifyTab({ samples, isDark }: ClassifyTabProps) {
       return;
     }
     if (file.size > MAX_BYTES) {
-      setError('Image exceeds the 5 MB upload limit. Please choose a smaller file.');
+      setError('Image exceeds the 4 MB upload limit. Please choose a smaller file.');
       return;
     }
 
@@ -148,7 +148,7 @@ export function ClassifyTab({ samples, isDark }: ClassifyTabProps) {
             <h2 className="text-base font-semibold text-slate-900 dark:text-slate-100">
               Upload an image
             </h2>
-            <span className="text-xs text-slate-500 dark:text-slate-400">Max 5 MB</span>
+            <span className="text-xs text-slate-500 dark:text-slate-400">Max 4 MB</span>
           </div>
 
           <div
@@ -265,7 +265,7 @@ export function ClassifyTab({ samples, isDark }: ClassifyTabProps) {
                 Running ONNX inference &amp; Grad-CAM…
               </p>
               <p className="mt-2 max-w-md text-xs text-slate-500 dark:text-slate-400">
-                On the free Render server tier, the first request after idle sleep may take up to a minute to wake up.
+                On the free hosting tier, the first request after idle sleep may take a moment to wake up.
               </p>
             </div>
           ) : result ? (

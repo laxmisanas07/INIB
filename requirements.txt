@@ -1,6 +1,6 @@
-# Runtime dependencies only (no PyTorch; slim footprint for <= 512 MB RAM)
+# Runtime dependencies only (no PyTorch; slim footprint for Vercel & Docker)
 fastapi==0.115.12
-uvicorn[standard]==0.34.2
+uvicorn==0.34.2
 onnxruntime==1.21.1
 numpy>=1.26.4,<2.3.0
 Pillow==11.2.1

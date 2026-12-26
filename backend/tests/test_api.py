@@ -121,4 +121,4 @@ def test_classify_rejects_oversized_file() -> None:
         files={"file": ("huge.png", oversized, "image/png")},
     )
     assert response.status_code == 413
-    assert "5 MB" in response.json()["detail"]
+    assert "4 MB" in response.json()["detail"]

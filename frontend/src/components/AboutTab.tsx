@@ -147,7 +147,7 @@ CAM_c(i, j) = normalize(ReLU(Σ_k w_{c,k} · F_k(i, j)))`}
           <ul className="space-y-1.5 text-sm text-slate-600 dark:text-slate-400 list-disc pl-5">
             <li>FastAPI + ONNX Runtime (zero PyTorch in production container)</li>
             <li>Pure NumPy + Pillow image preprocessing and Grad-CAM colormap rendering</li>
-            <li>Designed to run comfortably within 512 MB RAM on Render Free tier</li>
+            <li>Designed to run comfortably within 512 MB RAM on Vercel Hobby or Docker</li>
             <li>React, Vite, Tailwind CSS, and Recharts served directly from FastAPI</li>
           </ul>
           <div className="pt-2 border-t border-slate-200 dark:border-slate-800 text-xs text-slate-500 dark:text-slate-400">
