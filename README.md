@@ -4,7 +4,7 @@ A production-ready image classification web application built for **Task 1 (Imag
 
 It pairs a compact PyTorch residual CNN (`CompactCIFARResNet`, **2.80M parameters**, **91.25% test accuracy**) exported as a single self-contained ONNX file with a slim **FastAPI + ONNX Runtime** backend (no PyTorch in production, runs within 512 MB RAM) and a responsive **React + Vite + Tailwind CSS + Recharts** frontend featuring **Grad-CAM** visual explanations.
 
-- **Live Demo**: _Pending Vercel deployment_
+- **Live Demo**: https://inib-sage.vercel.app/
 - **GitHub Repository**: https://github.com/laxmisanas07/INIB
 
 > **Scope note:** This model is trained exclusively on **CIFAR-10** and only knows 10 classes: `airplane`, `automobile`, `bird`, `cat`, `deer`, `dog`, `frog`, `horse`, `ship`, and `truck`. Any uploaded image outside these classes will be mapped to the closest of the 10 classes.
